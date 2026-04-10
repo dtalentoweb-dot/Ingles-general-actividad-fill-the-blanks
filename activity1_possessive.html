@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; font-size: 16px; padding: 20px; color: #222; }
+  h2 { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+  p.subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
+  .sentence { margin-bottom: 12px; line-height: 2; }
+  .num { font-weight: bold; margin-right: 6px; }
+  select {
+    font-size: 15px;
+    padding: 2px 6px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    margin: 0 4px;
+  }
+  select.correct { border-color: green; background: #e6f9ee; color: green; }
+  select.wrong { border-color: red; background: #fdecea; color: red; }
+  .check-btn {
+    margin-top: 16px;
+    padding: 8px 20px;
+    font-size: 15px;
+    border: 1px solid #888;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .check-btn:hover { background: #f0f0f0; }
+  .reset-btn {
+    margin-top: 8px;
+    margin-left: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    color: #555;
+  }
+  .reset-btn:hover { background: #f0f0f0; }
+  #result-msg { margin-top: 12px; font-size: 15px; color: #444; }
+</style>
+</head>
+<body>
+
+<h2>Activity 1 — Gap fill</h2>
+<p class="subtitle">Complete the sentences using the correct possessive form (<em>'s</em> or <em>'</em>).</p>
+
+<div class="sentence"><span class="num">1.</span> Laura <select id="s0"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> school is in the city center.</div>
+<div class="sentence"><span class="num">2.</span> Emma <select id="s1"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> desk is next to Laura's desk.</div>
+<div class="sentence"><span class="num">3.</span> The girls <select id="s2"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> backpacks are under their chairs.</div>
+<div class="sentence"><span class="num">4.</span> Mr. Brown <select id="s3"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> classes are very interesting.</div>
+<div class="sentence"><span class="num">5.</span> The teacher <select id="s4"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> questions are sometimes difficult.</div>
+<div class="sentence"><span class="num">6.</span> The students <select id="s5"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> answers are usually correct.</div>
+<div class="sentence"><span class="num">7.</span> Mark <select id="s6"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> illness is not serious.</div>
+<div class="sentence"><span class="num">8.</span> The test <select id="s7"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> questions are about grammar.</div>
+<div class="sentence"><span class="num">9.</span> Laura <select id="s8"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> answers are correct.</div>
+<div class="sentence"><span class="num">10.</span> Her friends <select id="s9"><option value="">—</option><option value="'s">'s</option><option value="'">'</option></select> support is very important for her.</div>
+
+<br>
+<button class="check-btn" onclick="checkAnswers()">Check answers</button>
+<button class="reset-btn" onclick="resetAll()">Reset</button>
+<p id="result-msg"></p>
+
+<script>
+const answers = ["'s", "'s", "'", "'s", "'s", "'", "'s", "'s", "'s", "'"];
+
+function checkAnswers() {
+  let correct = 0, answered = 0;
+  answers.forEach(function(ans, i) {
+    const sel = document.getElementById("s" + i);
+    if (!sel.value) { sel.className = ""; return; }
+    answered++;
+    if (sel.value === ans) { sel.className = "correct"; correct++; }
+    else { sel.className = "wrong"; }
+  });
+  const msg = document.getElementById("result-msg");
+  if (answered === answers.length) {
+    msg.textContent = correct + " / " + answers.length + " correct";
+  } else {
+    msg.textContent = correct + " correct so far — " + (answers.length - answered) + " unanswered";
+  }
+}
+
+function resetAll() {
+  answers.forEach(function(_, i) {
+    const sel = document.getElementById("s" + i);
+    sel.value = "";
+    sel.className = "";
+  });
+  document.getElementById("result-msg").textContent = "";
+}
+</script>
+</body>
+</html>
